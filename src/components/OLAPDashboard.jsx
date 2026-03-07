@@ -47,31 +47,34 @@ const AX = { color: '#94a3b8', gridcolor: '#334155', zerolinecolor: '#334155' };
 
 function Section({ title, icon, badge, accentColor, description, controls, chartHeight = 380, children }) {
   return (
-    <div className="olap-section" style={{ borderLeftColor: accentColor }}>
-      <div className="olap-sec-head">
-        <div className="olap-sec-title-row">
-          <span className="olap-sec-icon">{icon}</span>
-          <h3 className="olap-sec-h3" style={{ color: accentColor }}>{title}</h3>
+    <div
+      className="bg-slate-800/60 border border-slate-700/50 border-l-4 rounded-2xl overflow-hidden transition-all duration-200 hover:shadow-xl hover:shadow-black/30 backdrop-blur-sm"
+      style={{ borderLeftColor: accentColor }}
+    >
+      <div className="px-6 py-5 border-b border-slate-700/50">
+        <div className="flex items-center gap-2 mb-3 flex-wrap">
+          <span className="text-2xl leading-none">{icon}</span>
+          <h3 className="text-lg font-bold leading-tight" style={{ color: accentColor }}>{title}</h3>
           <span
-            className="olap-badge"
+            className="text-[0.65rem] font-semibold px-2.5 py-0.5 rounded-full border uppercase tracking-wider"
             style={{ color: accentColor, borderColor: accentColor + '55', backgroundColor: accentColor + '18' }}
           >
             {badge}
           </span>
         </div>
-        <p className="olap-sec-desc">{description}</p>
-        <div className="olap-sec-controls">{controls}</div>
+        <p className="text-sm text-slate-400 leading-relaxed mb-4">{description}</p>
+        <div>{controls}</div>
       </div>
-      <div className="olap-chart-body" style={{ height: chartHeight }}>{children}</div>
+      <div style={{ height: chartHeight, padding: '8px' }}>{children}</div>
     </div>
   );
 }
 
 function EmptyHint({ icon = '📊', text }) {
   return (
-    <div className="olap-empty-hint">
-      <span className="olap-empty-icon">{icon}</span>
-      <p>{text}</p>
+    <div className="flex flex-col items-center justify-center h-full gap-3 text-slate-600">
+      <span className="text-4xl opacity-50">{icon}</span>
+      <p className="text-sm">{text}</p>
     </div>
   );
 }
@@ -103,6 +106,18 @@ export default function OLAPDashboard({ data }) {
   const teams  = useMemo(() => [...new Set(data.map(d => d.defending_team).filter(Boolean))].sort(), [data]);
   const venues = useMemo(() => [...new Set(data.map(d => d.venue).filter(Boolean))].sort(), [data]);
   const years  = useMemo(() => [...new Set(data.map(d => getYear(d.date)).filter(Boolean))].sort(), [data]);
+
+  // ── shared Tailwind class strings ──────────────────────────────────────────
+  const BTN = 'px-3.5 py-1.5 rounded-lg border text-sm font-medium cursor-pointer transition-all duration-150 whitespace-nowrap focus:outline-none';
+  const BTN_OFF = `${BTN} border-slate-600 bg-slate-900/80 text-slate-400 hover:border-slate-500 hover:text-slate-200 hover:bg-slate-800`;
+  const BTN_ON  = `${BTN} border-sky-400/60 bg-sky-900/40 text-sky-200 font-semibold`;
+  const BTN_PIV = `${BTN} border-violet-400/60 bg-violet-900/40 text-violet-200 font-semibold px-4 hover:bg-violet-900/60 hover:border-violet-300/60`;
+  const SEL = 'px-2.5 py-1.5 rounded-lg border border-slate-600 bg-slate-900 text-slate-200 text-xs cursor-pointer transition-colors duration-150 max-w-[240px] focus:outline-none focus:border-sky-400';
+  const LBL = 'text-xs text-slate-400 font-medium whitespace-nowrap';
+  const ARR = 'text-slate-500 text-sm font-medium flex-shrink-0';
+  const HINT = 'text-xs text-slate-500 italic';
+  const CHIP = 'inline-flex items-center px-2.5 py-1 rounded-full bg-blue-900/20 border border-blue-700/50 text-blue-300 text-xs font-semibold whitespace-nowrap';
+  const CHIP_P = 'inline-flex items-center px-2.5 py-1 rounded-full bg-violet-900/20 border border-violet-700/50 text-violet-300 text-xs font-semibold whitespace-nowrap';
 
   // ── ROLL UP ────────────────────────────────────────────────────────────────
   const rollPlot = useMemo(() => {
@@ -213,7 +228,7 @@ export default function OLAPDashboard({ data }) {
 
   // ── JSX ────────────────────────────────────────────────────────────────────
   return (
-    <div className="olap-dashboard">
+    <div className="flex flex-col gap-8">
 
       {/* ═══════════════════════════════════════════════════════════════════════
           1. ROLL UP
@@ -225,18 +240,12 @@ export default function OLAPDashboard({ data }) {
         accentColor="#22c55e"
         description="Climb the dimension hierarchy — aggregate from per-season granularity to a single all-time summary. Roll Up reduces detail and increases abstraction across the data cube."
         controls={
-          <div className="olap-ctrl-row">
-            <button
-              className={`olap-btn${rollLevel === 'season' ? ' olap-btn-on' : ''}`}
-              onClick={() => setRollLevel('season')}
-            >
+          <div className="flex items-center gap-2 flex-wrap">
+            <button className={rollLevel === 'season' ? BTN_ON : BTN_OFF} onClick={() => setRollLevel('season')}>
               📅 By Season
             </button>
-            <span className="olap-arrow">→ Roll Up →</span>
-            <button
-              className={`olap-btn${rollLevel === 'all' ? ' olap-btn-on' : ''}`}
-              onClick={() => setRollLevel('all')}
-            >
+            <span className={ARR}>→ Roll Up →</span>
+            <button className={rollLevel === 'all' ? BTN_ON : BTN_OFF} onClick={() => setRollLevel('all')}>
               🌐 All Time
             </button>
           </div>
@@ -273,32 +282,26 @@ export default function OLAPDashboard({ data }) {
         accentColor="#38bdf8"
         description="Navigate from coarse to fine granularity. Click a season bar to see team breakdowns, then click a team bar to inspect individual match scores for that team and season."
         controls={
-          <div className="olap-ctrl-row">
-            <button
-              className={`olap-btn${!ddSeason ? ' olap-btn-on' : ''}`}
-              onClick={() => { setDdSeason(null); setDdTeam(null); }}
-            >
+          <div className="flex items-center gap-2 flex-wrap">
+            <button className={!ddSeason ? BTN_ON : BTN_OFF} onClick={() => { setDdSeason(null); setDdTeam(null); }}>
               All Seasons
             </button>
             {ddSeason && (
               <>
-                <span className="olap-arrow">›</span>
-                <button
-                  className={`olap-btn${ddSeason && !ddTeam ? ' olap-btn-on' : ''}`}
-                  onClick={() => setDdTeam(null)}
-                >
+                <span className={ARR}>›</span>
+                <button className={ddSeason && !ddTeam ? BTN_ON : BTN_OFF} onClick={() => setDdTeam(null)}>
                   {ddSeason}
                 </button>
               </>
             )}
             {ddTeam && (
               <>
-                <span className="olap-arrow">›</span>
-                <button className="olap-btn olap-btn-on">{ddTeam}</button>
+                <span className={ARR}>›</span>
+                <button className={BTN_ON}>{ddTeam}</button>
               </>
             )}
             {ddPlot.level < 2 && (
-              <span className="olap-hint-text">👆 Click a bar to drill down</span>
+              <span className={HINT}>👆 Click a bar to drill down</span>
             )}
           </div>
         }
@@ -346,18 +349,14 @@ export default function OLAPDashboard({ data }) {
         accentColor="#f59e0b"
         description="Fix one dimension to get a 2D slice of the data cube. Select a venue to isolate all matches played there and compare team batting performance and wins at that ground."
         controls={
-          <div className="olap-ctrl-row">
-            <label className="olap-label">Slice by Venue:</label>
-            <select
-              className="olap-select"
-              value={sliceVenue}
-              onChange={e => setSliceVenue(e.target.value)}
-            >
+          <div className="flex items-center gap-2 flex-wrap">
+            <label className={LBL}>Slice by Venue:</label>
+            <select className={SEL} value={sliceVenue} onChange={e => setSliceVenue(e.target.value)}>
               <option value="">— Choose a venue —</option>
               {venues.map(v => <option key={v} value={v}>{v}</option>)}
             </select>
             {sliceVenue && (
-              <span className="olap-chip">
+              <span className={CHIP}>
                 {data.filter(d => d.venue === sliceVenue).length} matches
               </span>
             )}
@@ -412,23 +411,23 @@ export default function OLAPDashboard({ data }) {
         accentColor="#a855f7"
         description="Filter on multiple dimensions simultaneously to extract a sub-cube. Combine a team, venue, and season range to isolate any precise region of the IPL data cube."
         controls={
-          <div className="olap-ctrl-row olap-ctrl-wrap">
+          <div className="flex items-center gap-3 flex-wrap">
             {[
               { label: 'Team',      val: diceTeam,  set: setDiceTeam,  opts: teams },
               { label: 'Venue',     val: diceVenue, set: setDiceVenue, opts: venues },
               { label: 'From Year', val: diceFrom,  set: setDiceFrom,  opts: years },
               { label: 'To Year',   val: diceTo,    set: setDiceTo,    opts: years },
             ].map(({ label, val, set, opts }) => (
-              <div key={label} className="olap-filter-group">
-                <label className="olap-label">{label}</label>
-                <select className="olap-select" value={val} onChange={e => set(e.target.value)}>
+              <div key={label} className="flex items-center gap-1.5">
+                <label className={LBL}>{label}</label>
+                <select className={SEL} value={val} onChange={e => set(e.target.value)}>
                   <option value="">All</option>
                   {opts.map(o => <option key={o} value={o}>{o}</option>)}
                 </select>
               </div>
             ))}
             {diceRows !== null && (
-              <span className="olap-chip olap-chip-purple">
+              <span className={CHIP_P}>
                 {diceRows.length} matches in sub-cube
               </span>
             )}
@@ -483,10 +482,10 @@ export default function OLAPDashboard({ data }) {
         description="Rotate the data cube by swapping row and column dimensions. The heatmap shows average first innings score across any two dimensions — hit Pivot to transpose the view instantly."
         chartHeight={460}
         controls={
-          <div className="olap-ctrl-row">
-            <label className="olap-label">Rows:</label>
+          <div className="flex items-center gap-2 flex-wrap">
+            <label className={LBL}>Rows:</label>
             <select
-              className="olap-select"
+              className={SEL}
               value={pivRows}
               onChange={e => { if (e.target.value !== pivCols) setPivRows(e.target.value); }}
             >
@@ -494,9 +493,9 @@ export default function OLAPDashboard({ data }) {
               <option value="year">Season</option>
               <option value="venue">Venue (top 12)</option>
             </select>
-            <label className="olap-label">Cols:</label>
+            <label className={LBL}>Cols:</label>
             <select
-              className="olap-select"
+              className={SEL}
               value={pivCols}
               onChange={e => { if (e.target.value !== pivRows) setPivCols(e.target.value); }}
             >
@@ -505,7 +504,7 @@ export default function OLAPDashboard({ data }) {
               <option value="venue">Venue (top 12)</option>
             </select>
             <button
-              className="olap-btn olap-btn-pivot"
+              className={BTN_PIV}
               onClick={() => { const t = pivRows; setPivRows(pivCols); setPivCols(t); }}
             >
               ⇄ Pivot (Swap Axes)
