@@ -24,19 +24,19 @@ const TABS = [
 function StatCard({ label, value, color }) {
   return (
     <div
-      className="bg-slate-800/60 border border-slate-700/50 rounded-2xl p-5 text-center transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/40 backdrop-blur-sm"
-      style={{ borderTopWidth: '3px', borderTopColor: color }}
+      className="rounded-2xl p-5 text-center transition-all duration-200 hover:-translate-y-1 backdrop-blur-sm"
+      style={{ background: '#FFFFFF', border: '1px solid #E1E8ED', borderTop: `3px solid ${color}`, boxShadow: '0 1px 3px rgba(0,0,0,0.06)' }}
     >
       <div className="text-3xl font-black leading-none mb-2" style={{ color }}>{value}</div>
-      <div className="text-xs text-slate-400 uppercase tracking-widest font-medium">{label}</div>
+      <div className="text-xs uppercase tracking-widest font-medium" style={{ color: '#536471' }}>{label}</div>
     </div>
   );
 }
 
 function LoadingSpinner() {
   return (
-    <div className="flex flex-col items-center justify-center h-72 gap-4 text-slate-400">
-      <div className="w-12 h-12 border-4 border-slate-700 border-t-sky-400 rounded-full animate-spin" />
+    <div className="flex flex-col items-center justify-center h-72 gap-4" style={{ color: '#536471' }}>
+      <div className="w-12 h-12 border-4 rounded-full animate-spin" style={{ borderColor: '#E1E8ED', borderTopColor: '#1D9BF0' }} />
       <p className="text-sm font-medium">Loading data…</p>
     </div>
   );
@@ -44,10 +44,15 @@ function LoadingSpinner() {
 
 function ChartWrapper({ title, description, children, tall = false }) {
   return (
-    <div className="bg-slate-800/60 border border-slate-700/50 rounded-2xl overflow-hidden transition-all duration-200 hover:border-sky-500/30 hover:shadow-lg hover:shadow-sky-900/20 backdrop-blur-sm">
-      <div className="px-5 pt-4 pb-3 border-b border-slate-700/50">
-        <h3 className="text-sm font-semibold text-slate-100">{title}</h3>
-        {description && <p className="text-xs text-slate-500 mt-0.5">{description}</p>}
+    <div
+      className="rounded-2xl overflow-hidden backdrop-blur-sm"
+      style={{ background: '#FFFFFF', border: '1px solid #E1E8ED', boxShadow: '0 1px 3px rgba(0,0,0,0.06)', transition: 'border-color 0.2s, box-shadow 0.2s' }}
+      onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(29,155,240,0.50)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(29,155,240,0.12)'; }}
+      onMouseLeave={e => { e.currentTarget.style.borderColor = '#E1E8ED'; e.currentTarget.style.boxShadow = '0 1px 3px rgba(0,0,0,0.06)'; }}
+    >
+      <div className="px-5 pt-4 pb-3" style={{ borderBottom: '1px solid #E1E8ED' }}>
+        <h3 className="text-sm font-semibold" style={{ color: '#0F1419' }}>{title}</h3>
+        {description && <p className="text-xs mt-0.5" style={{ color: '#536471' }}>{description}</p>}
       </div>
       <div style={{ height: tall ? '520px' : '420px', padding: '8px' }}>{children}</div>
     </div>
@@ -69,37 +74,37 @@ export default function App() {
     : 0;
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100" style={{ fontFamily: "'Inter','Segoe UI',sans-serif" }}>
+    <div className="min-h-screen flex flex-col" style={{ fontFamily: "'Inter','Segoe UI',sans-serif", background: '#F7F9F9', color: '#0F1419' }}>
 
       {/* ── Header ── */}
-      <header className="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-xl border-b border-slate-800/80">
+      <header className="sticky top-0 z-50 backdrop-blur-xl" style={{ background: 'rgba(247,249,249,0.95)', borderBottom: '1px solid #E1E8ED' }}>
         <div className="max-w-[1400px] mx-auto px-6 py-4 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <span className="text-4xl select-none">🏏</span>
             <div>
-              <h1 className="text-lg font-bold text-white leading-tight">IPL Data Mining Dashboard</h1>
-              <p className="text-xs text-slate-400 mt-0.5">Interactive 2D &amp; 3D Visualizations — Data Mining Project</p>
+              <h1 className="text-lg font-bold leading-tight gradient-heading">IPL Data Mining Dashboard</h1>
+              <p className="text-xs mt-0.5" style={{ color: '#536471' }}>Interactive 2D &amp; 3D Visualizations — Data Mining Project</p>
             </div>
           </div>
           <div className="hidden sm:flex gap-2 flex-shrink-0">
-            <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-300 border border-blue-500/25">Data Mining</span>
-            <span className="px-3 py-1 rounded-full text-xs font-semibold bg-violet-500/10 text-violet-300 border border-violet-500/25">Sem VI</span>
+            <span className="px-3 py-1 rounded-full text-xs font-semibold" style={{ background: 'rgba(29,155,240,0.10)', color: '#1D9BF0', border: '1px solid rgba(29,155,240,0.30)' }}>Data Mining</span>
+            <span className="px-3 py-1 rounded-full text-xs font-semibold" style={{ background: 'rgba(0,186,124,0.10)', color: '#00875A', border: '1px solid rgba(0,186,124,0.30)' }}>Sem VI</span>
           </div>
         </div>
-        <div className="h-px bg-gradient-to-r from-transparent via-sky-500/40 to-transparent" />
+        <div className="h-px" style={{ background: 'linear-gradient(to right, transparent, rgba(29,155,240,0.5), transparent)' }} />
       </header>
 
       {/* ── Navigation ── */}
-      <nav className="bg-slate-900/50 backdrop-blur-sm border-b border-slate-800/60 px-2 sm:px-6 flex overflow-x-auto sticky top-[73px] z-40">
+      <nav className="px-2 sm:px-6 flex overflow-x-auto sticky top-[73px] z-40" style={{ background: '#FFFFFF', borderBottom: '1px solid #E1E8ED' }}>
         {TABS.map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`px-4 py-3.5 text-sm font-medium border-b-2 transition-all duration-200 whitespace-nowrap focus:outline-none ${
-              activeTab === tab.id
-                ? 'text-sky-400 border-sky-400 font-semibold'
-                : 'text-slate-400 border-transparent hover:text-slate-200 hover:bg-white/5'
-            }`}
+            className="px-4 py-3.5 text-sm font-medium border-b-2 transition-all duration-200 whitespace-nowrap focus:outline-none"
+            style={activeTab === tab.id
+              ? { color: '#1D9BF0', borderColor: '#1D9BF0', fontWeight: 600 }
+              : { color: '#536471', borderColor: 'transparent' }
+            }
           >
             {tab.label}
           </button>
@@ -116,38 +121,38 @@ export default function App() {
             {activeTab === 'overview' && (
               <div className="tab-fade-in">
                 <div className="mb-8">
-                  <h2 className="text-2xl font-bold text-white">Dataset Overview</h2>
-                  <p className="text-slate-400 text-sm mt-1">IPL match data used for win prediction classification task</p>
+                  <h2 className="text-2xl font-bold gradient-heading">Dataset Overview</h2>
+                  <p className="text-sm mt-1" style={{ color: '#536471' }}>IPL match data used for win prediction classification task</p>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
-                  <StatCard label="Total Matches" value={totalMatches} color="#22c55e" />
-                  <StatCard label="Defending Won" value={defendingWins} color="#3b82f6" />
-                  <StatCard label="Chasing Won" value={chasingWins} color="#ef4444" />
-                  <StatCard label="Avg 1st Innings" value={avgScore} color="#f59e0b" />
-                  <StatCard label="Noisy Rows" value={noisyData.length} color="#a855f7" />
-                  <StatCard label="Features (Noisy)" value={Object.keys(noisyData[0] || {}).length - 2} color="#06b6d4" />
+                  <StatCard label="Total Matches" value={totalMatches} color="#1D9BF0" />
+                  <StatCard label="Defending Won" value={defendingWins} color="#1D9BF0" />
+                  <StatCard label="Chasing Won" value={chasingWins} color="#00BA7C" />
+                  <StatCard label="Avg 1st Innings" value={avgScore} color="#1D9BF0" />
+                  <StatCard label="Noisy Rows" value={noisyData.length} color="#00BA7C" />
+                  <StatCard label="Features (Noisy)" value={Object.keys(noisyData[0] || {}).length - 2} color="#7AC9F9" />
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
                   {[
                     {
-                      icon: '📋', title: 'matches.csv', accent: 'text-sky-400',
+                      icon: '📋', title: 'matches.csv', accent: 'text-[#1D9BF0]',
                       desc: 'Raw IPL match dataset with team names, venues, and full ball-by-ball aggregate statistics.',
                       cols: ['date', 'venue', 'defending_team', 'chasing_team', 'first_innings_score', 'wickets_lost', 'powerplay_runs', 'death_runs', 'dot_balls', 'sixes', 'fours', 'label'],
                     },
                     {
-                      icon: '🔬', title: 'noisy_match.csv', accent: 'text-emerald-400',
+                      icon: '🔬', title: 'noisy_match.csv', accent: 'text-[#00BA7C]',
                       desc: 'Engineered feature dataset with statistical ratios and historical win-rate features for ML modeling.',
                       cols: ['run_rate', 'score_vs_venue_avg', 'venue_chase_winrate', 'chasing_team_chase_winrate', 'defending_team_bowling_economy', 'defending_team_death_economy', 'label'],
                     },
                   ].map((ds) => (
-                    <div key={ds.title} className="bg-slate-800/50 border border-slate-700/50 rounded-2xl p-6 backdrop-blur-sm">
+                    <div key={ds.title} className="rounded-2xl p-6" style={{ background: '#FFFFFF', border: '1px solid #E1E8ED', boxShadow: '0 1px 3px rgba(0,0,0,0.06)' }}>
                       <h3 className={`text-base font-bold mb-2 ${ds.accent}`}>{ds.icon} {ds.title}</h3>
-                      <p className="text-slate-400 text-sm mb-4 leading-relaxed">{ds.desc}</p>
+                      <p className="text-sm mb-4 leading-relaxed" style={{ color: '#536471' }}>{ds.desc}</p>
                       <div className="flex flex-wrap gap-1.5">
                         {ds.cols.map((col) => (
-                          <code key={col} className="px-2 py-0.5 bg-slate-900/80 border border-slate-700/60 text-cyan-300/90 text-xs rounded-md font-mono">
+                          <code key={col} className="px-2 py-0.5 text-xs rounded-md font-mono" style={{ background: 'rgba(29,155,240,0.08)', border: '1px solid rgba(29,155,240,0.25)', color: '#0d6fab' }}>
                             {col}
                           </code>
                         ))}
@@ -171,8 +176,8 @@ export default function App() {
             {activeTab === '2d-matches' && (
               <div className="tab-fade-in">
                 <div className="mb-8">
-                  <h2 className="text-2xl font-bold text-white">2D Charts — matches.csv</h2>
-                  <p className="text-slate-400 text-sm mt-1">Explore relationships between raw match statistics and outcomes</p>
+                  <h2 className="text-2xl font-bold gradient-heading">2D Charts — matches.csv</h2>
+                  <p className="text-sm mt-1" style={{ color: '#536471' }}>Explore relationships between raw match statistics and outcomes</p>
                 </div>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   <ChartWrapper title="Powerplay Runs vs Score" description="Does a strong powerplay guarantee a high total?">
@@ -195,8 +200,8 @@ export default function App() {
             {activeTab === '2d-noisy' && (
               <div className="tab-fade-in">
                 <div className="mb-8">
-                  <h2 className="text-2xl font-bold text-white">2D Charts — noisy_match.csv</h2>
-                  <p className="text-slate-400 text-sm mt-1">Visualize engineered features used for the classification model</p>
+                  <h2 className="text-2xl font-bold gradient-heading">2D Charts — noisy_match.csv</h2>
+                  <p className="text-sm mt-1" style={{ color: '#536471' }}>Visualize engineered features used for the classification model</p>
                 </div>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   <ChartWrapper title="Run Rate Distribution" description="Overlay of run rates for different outcomes">
@@ -216,8 +221,8 @@ export default function App() {
             {activeTab === '3d-matches' && (
               <div className="tab-fade-in">
                 <div className="mb-8">
-                  <h2 className="text-2xl font-bold text-white">3D Charts — matches.csv</h2>
-                  <p className="text-slate-400 text-sm mt-1">Rotate and explore multi-dimensional feature relationships. Drag to rotate, scroll to zoom.</p>
+                  <h2 className="text-2xl font-bold gradient-heading">3D Charts — matches.csv</h2>
+                  <p className="text-sm mt-1" style={{ color: '#536471' }}>Rotate and explore multi-dimensional feature relationships. Drag to rotate, scroll to zoom.</p>
                 </div>
                 <div className="flex flex-col gap-6">
                   <ChartWrapper title="Powerplay × Death Runs × Total Score" description="3D view of how powerplay and death overs combine to produce the total score" tall>
@@ -234,8 +239,8 @@ export default function App() {
             {activeTab === '3d-noisy' && (
               <div className="tab-fade-in">
                 <div className="mb-8">
-                  <h2 className="text-2xl font-bold text-white">3D Charts — noisy_match.csv</h2>
-                  <p className="text-slate-400 text-sm mt-1">Visualize engineered feature combinations in 3D space. Drag to rotate, scroll to zoom.</p>
+                  <h2 className="text-2xl font-bold gradient-heading">3D Charts — noisy_match.csv</h2>
+                  <p className="text-sm mt-1" style={{ color: '#536471' }}>Visualize engineered feature combinations in 3D space. Drag to rotate, scroll to zoom.</p>
                 </div>
                 <div className="flex flex-col gap-6">
                   <ChartWrapper title="Run Rate × Powerplay × Death Overs" description="3D scatter of key rate-based features colored by outcome" tall>
@@ -252,8 +257,8 @@ export default function App() {
             {activeTab === 'olap' && (
               <div className="tab-fade-in">
                 <div className="mb-8">
-                  <h2 className="text-2xl font-bold text-white">🧊 OLAP Operations</h2>
-                  <p className="text-slate-400 text-sm mt-1">Interactive Online Analytical Processing on IPL match data — Roll Up, Drill Down, Slice, Dice &amp; Pivot</p>
+                  <h2 className="text-2xl font-bold gradient-heading">🧊 OLAP Operations</h2>
+                  <p className="text-sm mt-1" style={{ color: '#536471' }}>Interactive Online Analytical Processing on IPL match data — Roll Up, Drill Down, Slice, Dice &amp; Pivot</p>
                 </div>
                 <OLAPDashboard data={matchData} />
               </div>
@@ -262,8 +267,8 @@ export default function App() {
         )}
       </main>
 
-      <footer className="bg-slate-900/40 border-t border-slate-800/60 py-4 text-center">
-        <p className="text-xs text-slate-500">IPL Data Mining Project — Data Mining &amp; Warehousing — Semester VI</p>
+      <footer className="py-4 text-center" style={{ background: '#FFFFFF', borderTop: '1px solid #E1E8ED' }}>
+        <p className="text-xs" style={{ color: '#AAB8C2' }}>IPL Data Mining Project — Data Mining &amp; Warehousing — Semester VI</p>
       </footer>
     </div>
   );

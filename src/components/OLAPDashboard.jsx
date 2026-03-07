@@ -37,21 +37,21 @@ function topN(data, keyFn, n = 12) {
 // ─── Shared Plotly config ─────────────────────────────────────────────────────
 
 const BASE = {
-  paper_bgcolor: '#1e293b',
-  plot_bgcolor: '#0f172a',
-  font: { color: '#f1f5f9', size: 12 },
+  paper_bgcolor: '#FFFFFF',
+  plot_bgcolor: '#F7F9F9',
+  font: { color: '#0F1419', size: 12 },
 };
-const AX = { color: '#94a3b8', gridcolor: '#334155', zerolinecolor: '#334155' };
+const AX = { color: '#536471', gridcolor: '#E1E8ED', zerolinecolor: '#E1E8ED' };
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
 
 function Section({ title, icon, badge, accentColor, description, controls, chartHeight = 380, children }) {
   return (
     <div
-      className="bg-slate-800/60 border border-slate-700/50 border-l-4 rounded-2xl overflow-hidden transition-all duration-200 hover:shadow-xl hover:shadow-black/30 backdrop-blur-sm"
-      style={{ borderLeftColor: accentColor }}
+      className="rounded-2xl overflow-hidden transition-all duration-200"
+      style={{ background: '#FFFFFF', border: '1px solid #E1E8ED', borderLeft: `4px solid ${accentColor}`, boxShadow: '0 1px 3px rgba(0,0,0,0.06)' }}
     >
-      <div className="px-6 py-5 border-b border-slate-700/50">
+      <div className="px-6 py-5" style={{ borderBottom: '1px solid #E1E8ED' }}>
         <div className="flex items-center gap-2 mb-3 flex-wrap">
           <span className="text-2xl leading-none">{icon}</span>
           <h3 className="text-lg font-bold leading-tight" style={{ color: accentColor }}>{title}</h3>
@@ -62,7 +62,7 @@ function Section({ title, icon, badge, accentColor, description, controls, chart
             {badge}
           </span>
         </div>
-        <p className="text-sm text-slate-400 leading-relaxed mb-4">{description}</p>
+        <p className="text-sm text-white/40 leading-relaxed mb-4">{description}</p>
         <div>{controls}</div>
       </div>
       <div style={{ height: chartHeight, padding: '8px' }}>{children}</div>
@@ -72,7 +72,7 @@ function Section({ title, icon, badge, accentColor, description, controls, chart
 
 function EmptyHint({ icon = '📊', text }) {
   return (
-    <div className="flex flex-col items-center justify-center h-full gap-3 text-slate-600">
+    <div className="flex flex-col items-center justify-center h-full gap-3" style={{ color: '#AAB8C2' }}>
       <span className="text-4xl opacity-50">{icon}</span>
       <p className="text-sm">{text}</p>
     </div>
@@ -109,15 +109,15 @@ export default function OLAPDashboard({ data }) {
 
   // ── shared Tailwind class strings ──────────────────────────────────────────
   const BTN = 'px-3.5 py-1.5 rounded-lg border text-sm font-medium cursor-pointer transition-all duration-150 whitespace-nowrap focus:outline-none';
-  const BTN_OFF = `${BTN} border-slate-600 bg-slate-900/80 text-slate-400 hover:border-slate-500 hover:text-slate-200 hover:bg-slate-800`;
-  const BTN_ON  = `${BTN} border-sky-400/60 bg-sky-900/40 text-sky-200 font-semibold`;
-  const BTN_PIV = `${BTN} border-violet-400/60 bg-violet-900/40 text-violet-200 font-semibold px-4 hover:bg-violet-900/60 hover:border-violet-300/60`;
-  const SEL = 'px-2.5 py-1.5 rounded-lg border border-slate-600 bg-slate-900 text-slate-200 text-xs cursor-pointer transition-colors duration-150 max-w-[240px] focus:outline-none focus:border-sky-400';
-  const LBL = 'text-xs text-slate-400 font-medium whitespace-nowrap';
-  const ARR = 'text-slate-500 text-sm font-medium flex-shrink-0';
-  const HINT = 'text-xs text-slate-500 italic';
-  const CHIP = 'inline-flex items-center px-2.5 py-1 rounded-full bg-blue-900/20 border border-blue-700/50 text-blue-300 text-xs font-semibold whitespace-nowrap';
-  const CHIP_P = 'inline-flex items-center px-2.5 py-1 rounded-full bg-violet-900/20 border border-violet-700/50 text-violet-300 text-xs font-semibold whitespace-nowrap';
+  const BTN_OFF = `${BTN} border-[#E1E8ED] bg-white text-[#536471] hover:border-[#1D9BF0] hover:text-[#1D9BF0]`;
+  const BTN_ON  = `${BTN} border-[#1D9BF0] bg-[rgba(29,155,240,0.10)] text-[#1D9BF0] font-semibold`;
+  const BTN_PIV = `${BTN} border-[#00875A] bg-[rgba(0,186,124,0.08)] text-[#00875A] font-semibold px-4 hover:bg-[rgba(0,186,124,0.15)] hover:border-[#00875A]`;
+  const SEL = 'px-2.5 py-1.5 rounded-lg text-sm cursor-pointer transition-colors duration-150 max-w-[240px] focus:outline-none border border-[#E1E8ED] bg-white text-[#0F1419] focus:border-[#1D9BF0]';
+  const LBL = 'text-xs font-medium whitespace-nowrap text-[#536471]';
+  const ARR = 'text-[#AAB8C2] text-sm font-medium flex-shrink-0';
+  const HINT = 'text-xs italic text-[#AAB8C2]';
+  const CHIP = 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap' + ' ' + 'bg-[rgba(29,155,240,0.10)] border border-[rgba(29,155,240,0.30)] text-[#1D9BF0]';
+  const CHIP_P = 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap' + ' ' + 'bg-[rgba(0,186,124,0.10)] border border-[rgba(0,186,124,0.30)] text-[#00875A]';
 
   // ── ROLL UP ────────────────────────────────────────────────────────────────
   const rollPlot = useMemo(() => {
@@ -125,7 +125,7 @@ export default function OLAPDashboard({ data }) {
       return {
         x: ['All IPL Seasons'],
         y: [avgField(data, 'first_innings_score')],
-        colors: ['#22c55e'],
+        colors: ['#1D9BF0'],
         title: 'All-Time Average First Innings Score (rolled up from all seasons)',
       };
     }
@@ -134,7 +134,7 @@ export default function OLAPDashboard({ data }) {
     return {
       x: xs,
       y: xs.map(yr => avgField(by[yr], 'first_innings_score')),
-      colors: xs.map((_, i) => `hsl(${145 + i * 9}, 62%, 48%)`),
+      colors: xs.map((_, i) => `hsl(${200 + i * 5}, 80%, ${50 + (i % 3) * 5}%)`),
       title: 'Average First Innings Score — Per Season',
     };
   }, [data, rollLevel]);
@@ -148,7 +148,7 @@ export default function OLAPDashboard({ data }) {
         level: 0,
         x: xs,
         y: xs.map(yr => avgField(by[yr], 'first_innings_score')),
-        colors: '#38bdf8',
+        colors: '#1D9BF0',
         title: 'All Seasons — click a bar to drill into that season',
         tip: '%{x}: <b>%{y}</b> avg runs<extra></extra>',
         cd: [],
@@ -162,7 +162,7 @@ export default function OLAPDashboard({ data }) {
         level: 1,
         x: xs,
         y: xs.map(t => avgField(by[t], 'first_innings_score')),
-        colors: '#a78bfa',
+        colors: '#0a6bb5',
         title: `Season ${ddSeason}: Avg score per team — click a bar to see individual matches`,
         tip: '%{x}: <b>%{y}</b> avg runs<extra></extra>',
         cd: [],
@@ -173,8 +173,8 @@ export default function OLAPDashboard({ data }) {
       level: 2,
       x: ms.map((_, i) => `M${i + 1}`),
       y: ms.map(d => d.first_innings_score),
-      colors: ms.map(d => (d.label === 0 ? '#22c55e' : '#ef4444')),
-      title: `${ddTeam}, ${ddSeason} — Individual match scores (🟢 defending won, 🔴 chasing won)`,
+      colors: ms.map(d => (d.label === 0 ? '#1D9BF0' : '#00BA7C')),
+      title: `${ddTeam}, ${ddSeason} — Individual match scores (🟦 defending won, 🟢 chasing won)`,
       tip: 'Score: <b>%{y}</b><br>vs %{customdata[0]}<br>%{customdata[1]}<br>%{customdata[2]}<extra></extra>',
       cd: ms.map(d => [d.chasing_team, d.venue, d.label === 0 ? '✅ Defending Won' : '❌ Chasing Won']),
     };
@@ -237,7 +237,7 @@ export default function OLAPDashboard({ data }) {
         title="1. Roll Up"
         icon="⬆️"
         badge="Aggregation"
-        accentColor="#22c55e"
+        accentColor="#1D9BF0"
         description="Climb the dimension hierarchy — aggregate from per-season granularity to a single all-time summary. Roll Up reduces detail and increases abstraction across the data cube."
         controls={
           <div className="flex items-center gap-2 flex-wrap">
@@ -262,9 +262,9 @@ export default function OLAPDashboard({ data }) {
           layout={{
             ...BASE,
             margin: { t: 45, b: 60, l: 65, r: 20 },
-            title: { text: rollPlot.title, font: { color: '#f1f5f9', size: 13 } },
-            xaxis: { ...AX, title: { text: rollLevel === 'all' ? '' : 'Season', font: { color: '#94a3b8' } } },
-            yaxis: { ...AX, title: { text: 'Avg Score (runs)', font: { color: '#94a3b8' } }, range: [130, 200] },
+            title: { text: rollPlot.title, font: { color: '#0F1419', size: 13 } },
+            xaxis: { ...AX, title: { text: rollLevel === 'all' ? '' : 'Season', font: { color: '#536471' } } },
+            yaxis: { ...AX, title: { text: 'Avg Score (runs)', font: { color: '#536471' } }, range: [130, 200] },
           }}
           useResizeHandler
           style={{ width: '100%', height: '100%' }}
@@ -279,7 +279,7 @@ export default function OLAPDashboard({ data }) {
         title="2. Drill Down"
         icon="⬇️"
         badge="Navigation"
-        accentColor="#38bdf8"
+        accentColor="#00BA7C"
         description="Navigate from coarse to fine granularity. Click a season bar to see team breakdowns, then click a team bar to inspect individual match scores for that team and season."
         controls={
           <div className="flex items-center gap-2 flex-wrap">
@@ -318,13 +318,13 @@ export default function OLAPDashboard({ data }) {
           layout={{
             ...BASE,
             margin: { t: 50, b: 80, l: 65, r: 20 },
-            title: { text: ddPlot.title, font: { color: '#cbd5e1', size: 12 } },
+            title: { text: ddPlot.title, font: { color: '#536471', size: 12 } },
             xaxis: { ...AX, tickangle: ddPlot.level === 0 ? 0 : -38 },
             yaxis: {
               ...AX,
               title: {
                 text: ddPlot.level === 2 ? 'Score (runs)' : 'Avg Score (runs)',
-                font: { color: '#94a3b8' },
+                font: { color: '#536471' },
               },
             },
           }}
@@ -346,7 +346,7 @@ export default function OLAPDashboard({ data }) {
         title="3. Slice"
         icon="🔪"
         badge="Single-Dimension Filter"
-        accentColor="#f59e0b"
+        accentColor="#1D9BF0"
         description="Fix one dimension to get a 2D slice of the data cube. Select a venue to isolate all matches played there and compare team batting performance and wins at that ground."
         controls={
           <div className="flex items-center gap-2 flex-wrap">
@@ -373,7 +373,7 @@ export default function OLAPDashboard({ data }) {
                   y: slicePlot.scores,
                   type: 'bar',
                   name: 'Avg 1st Innings Score',
-                  marker: { color: '#f59e0b', opacity: 0.87 },
+                  marker: { color: '#1D9BF0', opacity: 0.87 },
                   hovertemplate: '%{x}<br>Avg Score: <b>%{y}</b> runs<extra></extra>',
                 },
                 {
@@ -381,7 +381,7 @@ export default function OLAPDashboard({ data }) {
                   y: slicePlot.wins,
                   type: 'bar',
                   name: 'Wins (defending)',
-                  marker: { color: '#22c55e', opacity: 0.75 },
+                  marker: { color: '#00BA7C', opacity: 0.87 },
                   hovertemplate: '%{x}<br>Defending wins: <b>%{y}</b><extra></extra>',
                 },
               ]}
@@ -389,10 +389,10 @@ export default function OLAPDashboard({ data }) {
                 ...BASE,
                 margin: { t: 50, b: 95, l: 65, r: 20 },
                 barmode: 'group',
-                title: { text: `Venue Slice: ${sliceVenue}`, font: { color: '#f1f5f9', size: 12 } },
+                title: { text: `Venue Slice: ${sliceVenue}`, font: { color: '#0F1419', size: 12 } },
                 xaxis: { ...AX, tickangle: -40 },
-                yaxis: { ...AX, title: { text: 'Value', font: { color: '#94a3b8' } } },
-                legend: { font: { color: '#94a3b8' }, bgcolor: 'transparent' },
+                yaxis: { ...AX, title: { text: 'Value', font: { color: '#536471' } } },
+                legend: { font: { color: '#536471' }, bgcolor: 'transparent' },
               }}
               useResizeHandler
               style={{ width: '100%', height: '100%' }}
@@ -408,7 +408,7 @@ export default function OLAPDashboard({ data }) {
         title="4. Dice"
         icon="🎲"
         badge="Multi-Dimension Filter"
-        accentColor="#a855f7"
+        accentColor="#00BA7C"
         description="Filter on multiple dimensions simultaneously to extract a sub-cube. Combine a team, venue, and season range to isolate any precise region of the IPL data cube."
         controls={
           <div className="flex items-center gap-3 flex-wrap">
@@ -444,7 +444,7 @@ export default function OLAPDashboard({ data }) {
                   x: diceRows.map((_, i) => `M${i + 1}`),
                   y: diceRows.map(d => d.first_innings_score),
                   type: 'bar',
-                  marker: { color: diceRows.map(d => d.label === 0 ? '#22c55e' : '#ef4444'), opacity: 0.87 },
+                  marker: { color: diceRows.map(d => d.label === 0 ? '#1D9BF0' : '#00BA7C'), opacity: 0.87 },
                   customdata: diceRows.map(d => [
                     d.defending_team, d.chasing_team, d.venue,
                     getYear(d.date), d.label === 0 ? '✅ Defending Won' : '❌ Chasing Won',
@@ -458,11 +458,11 @@ export default function OLAPDashboard({ data }) {
                   ...BASE,
                   margin: { t: 50, b: 55, l: 65, r: 20 },
                   title: {
-                    text: `Sub-Cube: ${diceRows.length} matches  (🟢 Defending Won  🔴 Chasing Won)`,
-                    font: { color: '#f1f5f9', size: 12 },
+                    text: `Sub-Cube: ${diceRows.length} matches  (🟦 Defending Won  🟢 Chasing Won)`,
+                    font: { color: '#0F1419', size: 12 },
                   },
-                  xaxis: { ...AX, title: { text: 'Matches', font: { color: '#94a3b8' } } },
-                  yaxis: { ...AX, title: { text: '1st Innings Score', font: { color: '#94a3b8' } } },
+                  xaxis: { ...AX, title: { text: 'Matches',          font: { color: '#536471' } } },
+                  yaxis: { ...AX, title: { text: '1st Innings Score', font: { color: '#536471' } } },
                 }}
                 useResizeHandler
                 style={{ width: '100%', height: '100%' }}
@@ -478,7 +478,7 @@ export default function OLAPDashboard({ data }) {
         title="5. Pivot"
         icon="🔄"
         badge="Dimension Rotation"
-        accentColor="#ef4444"
+        accentColor="#1D9BF0"
         description="Rotate the data cube by swapping row and column dimensions. The heatmap shows average first innings score across any two dimensions — hit Pivot to transpose the view instantly."
         chartHeight={460}
         controls={
@@ -519,11 +519,11 @@ export default function OLAPDashboard({ data }) {
             y: pivPlot.rks,
             type: 'heatmap',
             colorscale: [
-              [0,    '#0f172a'],
-              [0.25, '#082f49'],
-              [0.5,  '#0369a1'],
-              [0.75, '#38bdf8'],
-              [1,    '#bae6fd'],
+              [0,    '#EBF5FB'],
+              [0.25, '#AED6F1'],
+              [0.5,  '#5DADE2'],
+              [0.75, '#1D9BF0'],
+              [1,    '#0d6fab'],
             ],
             hoverongaps: false,
             hovertemplate:
@@ -531,8 +531,8 @@ export default function OLAPDashboard({ data }) {
               `${pivDimLabel[pivCols]}: <b>%{x}</b><br>` +
               `Avg Score: <b>%{z}</b> runs<extra></extra>`,
             colorbar: {
-              tickfont: { color: '#94a3b8' },
-              title: { text: 'Avg Score', font: { color: '#94a3b8', size: 11 } },
+              tickfont: { color: '#536471' },
+              title: { text: 'Avg Score', font: { color: '#536471', size: 11 } },
             },
           }]}
           layout={{
@@ -540,17 +540,17 @@ export default function OLAPDashboard({ data }) {
             margin: { t: 55, b: 100, l: 185, r: 80 },
             title: {
               text: `Pivot: ${pivDimLabel[pivRows]} × ${pivDimLabel[pivCols]} — Avg First Innings Score`,
-              font: { color: '#f1f5f9', size: 13 },
+              font: { color: '#0F1419', size: 13 },
             },
             xaxis: {
               ...AX,
               tickangle: -45,
-              title: { text: pivDimLabel[pivCols], font: { color: '#94a3b8' } },
+              title: { text: pivDimLabel[pivCols], font: { color: '#536471' } },
             },
             yaxis: {
               ...AX,
               automargin: true,
-              title: { text: pivDimLabel[pivRows], font: { color: '#94a3b8' } },
+              title: { text: pivDimLabel[pivRows], font: { color: '#536471' } },
             },
           }}
           useResizeHandler

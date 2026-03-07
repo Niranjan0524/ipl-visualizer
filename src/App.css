@@ -7,3 +7,15 @@
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: none; }
 }
+
+/* Heading — Twitter blue accent */
+.gradient-heading {
+  background: linear-gradient(120deg, #0d6fab 0%, #1D9BF0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+body {
+  background-color: #F7F9F9;
+}
