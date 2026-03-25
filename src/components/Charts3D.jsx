@@ -1,14 +1,26 @@
 import Plot from 'react-plotly.js';
 
-const PB  = '#FFFFFF';
-const AC  = '#536471';
-const GC  = '#E1E8ED';
-const BG3 = '#F7F9F9';
-const PL3 = '#F7F9F9';
 const CW  = '#1D9BF0';   // Defending Won � Twitter blue
 const CL  = '#00BA7C';   // Chasing Won   � Twitter green
 
+function getThemeColors() {
+  if (typeof window === 'undefined') {
+    return { PB: '#FFFFFF', AC: '#536471', GC: '#E1E8ED', BG3: '#F7F9F9', PL3: '#F7F9F9', TX: '#0F1419' };
+  }
+  const styles = getComputedStyle(document.documentElement);
+  const read = (name, fallback) => styles.getPropertyValue(name).trim() || fallback;
+  return {
+    PB: read('--surface-1', '#FFFFFF'),
+    AC: read('--text-muted', '#536471'),
+    GC: read('--border-color', '#E1E8ED'),
+    BG3: read('--bg-page', '#F7F9F9'),
+    PL3: read('--bg-page', '#F7F9F9'),
+    TX: read('--text-primary', '#0F1419'),
+  };
+}
+
 export function Scatter3D_PowerplayDeathScore({ data }) {
+  const { PB, AC, GC, BG3, PL3, TX } = getThemeColors();
   const wins   = data.filter((d) => d.label === 0);
   const losses = data.filter((d) => d.label === 1);
   return (
@@ -22,14 +34,14 @@ export function Scatter3D_PowerplayDeathScore({ data }) {
           hovertemplate: 'Powerplay: %{x}<br>Death: %{y}<br>Score: %{z}<extra></extra>' },
       ]}
       layout={{
-        title: { text: '3D: Powerplay vs Death Runs vs Total Score', font: { color: '#0F1419' } },
+        title: { text: '3D: Powerplay vs Death Runs vs Total Score', font: { color: TX } },
         scene: {
           xaxis: { title: { text: 'Powerplay Runs'     }, color: AC, gridcolor: GC, backgroundcolor: BG3 },
           yaxis: { title: { text: 'Death Runs'         }, color: AC, gridcolor: GC, backgroundcolor: BG3 },
           zaxis: { title: { text: 'First Innings Score'}, color: AC, gridcolor: GC, backgroundcolor: BG3 },
           bgcolor: PL3,
         },
-        paper_bgcolor: PB, legend: { font: { color: '#0F1419' } }, font: { color: '#0F1419' },
+        paper_bgcolor: PB, legend: { font: { color: TX } }, font: { color: TX },
       }}
       useResizeHandler style={{ width: '100%', height: '100%' }} config={{ responsive: true }}
     />
@@ -37,6 +49,7 @@ export function Scatter3D_PowerplayDeathScore({ data }) {
 }
 
 export function Scatter3D_SixesFoursDots({ data }) {
+  const { PB, AC, GC, BG3, PL3, TX } = getThemeColors();
   const hasSFD = data.filter((d) => d.sixes != null && d.fours != null && d.dot_balls != null);
   const wins   = hasSFD.filter((d) => d.label === 0);
   const losses = hasSFD.filter((d) => d.label === 1);
@@ -51,14 +64,14 @@ export function Scatter3D_SixesFoursDots({ data }) {
           hovertemplate: 'Sixes: %{x}<br>Fours: %{y}<br>Dots: %{z}<extra></extra>' },
       ]}
       layout={{
-        title: { text: '3D: Sixes vs Fours vs Dot Balls', font: { color: '#0F1419' } },
+        title: { text: '3D: Sixes vs Fours vs Dot Balls', font: { color: TX } },
         scene: {
           xaxis: { title: { text: 'Sixes'    }, color: AC, gridcolor: GC, backgroundcolor: BG3 },
           yaxis: { title: { text: 'Fours'    }, color: AC, gridcolor: GC, backgroundcolor: BG3 },
           zaxis: { title: { text: 'Dot Balls'}, color: AC, gridcolor: GC, backgroundcolor: BG3 },
           bgcolor: PL3,
         },
-        paper_bgcolor: PB, legend: { font: { color: '#0F1419' } }, font: { color: '#0F1419' },
+        paper_bgcolor: PB, legend: { font: { color: TX } }, font: { color: TX },
       }}
       useResizeHandler style={{ width: '100%', height: '100%' }} config={{ responsive: true }}
     />
@@ -66,6 +79,7 @@ export function Scatter3D_SixesFoursDots({ data }) {
 }
 
 export function Scatter3D_NoisyRunrates({ data }) {
+  const { PB, AC, GC, BG3, PL3, TX } = getThemeColors();
   const wins   = data.filter((d) => d.label === 0);
   const losses = data.filter((d) => d.label === 1);
   return (
@@ -79,14 +93,14 @@ export function Scatter3D_NoisyRunrates({ data }) {
           hovertemplate: 'Run Rate: %{x}<br>Powerplay: %{y}<br>Death: %{z}<extra></extra>' },
       ]}
       layout={{
-        title: { text: '3D: Run Rate vs Powerplay vs Death Overs (Noisy Data)', font: { color: '#0F1419' } },
+        title: { text: '3D: Run Rate vs Powerplay vs Death Overs (Noisy Data)', font: { color: TX } },
         scene: {
           xaxis: { title: { text: 'Run Rate'       }, color: AC, gridcolor: GC, backgroundcolor: BG3 },
           yaxis: { title: { text: 'Powerplay Runs' }, color: AC, gridcolor: GC, backgroundcolor: BG3 },
           zaxis: { title: { text: 'Death Over Runs'}, color: AC, gridcolor: GC, backgroundcolor: BG3 },
           bgcolor: PL3,
         },
-        paper_bgcolor: PB, legend: { font: { color: '#0F1419' } }, font: { color: '#0F1419' },
+        paper_bgcolor: PB, legend: { font: { color: TX } }, font: { color: TX },
       }}
       useResizeHandler style={{ width: '100%', height: '100%' }} config={{ responsive: true }}
     />
@@ -94,6 +108,7 @@ export function Scatter3D_NoisyRunrates({ data }) {
 }
 
 export function Scatter3D_EconomyWinRate({ data }) {
+  const { PB, AC, GC, BG3, PL3, TX } = getThemeColors();
   const wins   = data.filter((d) => d.label === 0);
   const losses = data.filter((d) => d.label === 1);
   return (
@@ -107,14 +122,14 @@ export function Scatter3D_EconomyWinRate({ data }) {
           hovertemplate: 'Economy: %{x:.2f}<br>Score: %{y}<br>Venue WR: %{z:.2f}<extra></extra>' },
       ]}
       layout={{
-        title: { text: '3D: Bowling Economy vs Score vs Venue Win Rate', font: { color: '#0F1419' } },
+        title: { text: '3D: Bowling Economy vs Score vs Venue Win Rate', font: { color: TX } },
         scene: {
           xaxis: { title: { text: 'Bowling Economy'      }, color: AC, gridcolor: GC, backgroundcolor: BG3 },
           yaxis: { title: { text: 'First Innings Score'  }, color: AC, gridcolor: GC, backgroundcolor: BG3 },
           zaxis: { title: { text: 'Venue Chase Win Rate' }, color: AC, gridcolor: GC, backgroundcolor: BG3 },
           bgcolor: PL3,
         },
-        paper_bgcolor: PB, legend: { font: { color: '#0F1419' } }, font: { color: '#0F1419' },
+        paper_bgcolor: PB, legend: { font: { color: TX } }, font: { color: TX },
       }}
       useResizeHandler style={{ width: '100%', height: '100%' }} config={{ responsive: true }}
     />
